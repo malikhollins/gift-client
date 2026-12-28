@@ -1,9 +1,9 @@
 <div id="EmailLabel">
     <AutoComplete DataProvider="UsersDataProvider"
-                  Placeholder="Enter email"
+                  Placeholder="Enter name"
                   @bind-Value="_inputString"
                   TItem="User"
-                  PropertyName="Email"
+                  PropertyName="Name"
                   OnChanged="(User user ) => OnAutoCompleteChanged( user )"
                   StringComparison="StringComparison.Ordinal" />
 </div> <!-- end EmailLabel -->

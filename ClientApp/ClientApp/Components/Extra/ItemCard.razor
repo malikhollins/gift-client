@@ -1,6 +1,6 @@
 ﻿<div class="card-wrapper">
     <div class="card-body">
-        
+
         @if (Model.Deleted)
         {
             <div>
@@ -8,57 +8,61 @@
             </div>
             return;
         }
-        
-        <div class="init-icon">
-            @if (userOwnsItem)
-            {
-                <Favorite OnFavoriteToggled="@onItemfavorited" ListId="@ListId" Item="@Model"/>
-            }
-            else
-            {
-                <Buyer ListId="@ListId" Item="@Model"/>
-            }
-        </div>
-        <div class="text-description">
-            <div class="text-wrapper">
-                <p>@Model.Name</p>
+
+        <div id="top-row">
+            <div class="init-icon">
+                @if (userOwnsItem)
+                {
+                    <Favorite OnFavoriteToggled="@onItemfavorited" ListId="@ListId" Item="@Model" />
+                }
+                else
+                {
+                    <Buyer ListId="@ListId" Item="@Model" />
+                }
+            <div class="text-description">
+                <div class="text-wrapper">
+                    <p>@Model.Name</p>
+                </div>
             </div>
-            <div class="description">
-                <p>@Model.Description</p>
             </div>
-        </div>
-        <div class="dropdown">
-            @if (userOwnsItem)
-            {
-                <CascadingValue Value="@Model.Id" Name="ItemId">
-                    <CascadingValue Value="@ListId" Name="ListId">
-                        <CascadingValue Value="@Model">
-                            <CascadingValue Value="@OnItemEdited">
-                                <UniversalModal @ref="@editModal" ModalParameters="@editModalParameters"/>
-                                <UniversalModal @ref="@deleteModal" ModalParameters="@deleteModalParameters"/>
+            <div class="dropdown">
+                @if (userOwnsItem)
+                {
+                    <CascadingValue Value="@Model.Id" Name="ItemId">
+                        <CascadingValue Value="@ListId" Name="ListId">
+                            <CascadingValue Value="@Model">
+                                <CascadingValue Value="@OnItemEdited">
+                                    <UniversalModal @ref="@editModal" ModalParameters="@editModalParameters" />
+                                    <UniversalModal @ref="@deleteModal" ModalParameters="@deleteModalParameters" />
+                                </CascadingValue>
                             </CascadingValue>
                         </CascadingValue>
                     </CascadingValue>
-                </CascadingValue>
-                <Dropdown>
-                    <DropdownToggleButton>
-                        <Icon CustomIconName="fa-solid fa-ellipsis-vertical" Size="IconSize.x5"/>
-                    </DropdownToggleButton>
-                    <DropdownMenu>
-                        <DropdownItem @onclick=@ShowEditModalAsync>
-                            Edit
-                        </DropdownItem>
-                        <DropdownItem @onclick="@ShowDeleteModalAsync">
-                            Delete
-                        </DropdownItem>
-                    </DropdownMenu>
-                </Dropdown>
+                    <Dropdown>
+                        <DropdownToggleButton>
+                            <Icon CustomIconName="fa-solid fa-ellipsis-vertical" Size="IconSize.x5" />
+                        </DropdownToggleButton>
+                        <DropdownMenu>
+                            <DropdownItem @onclick=@ShowEditModalAsync>
+                                Edit
+                            </DropdownItem>
+                            <DropdownItem @onclick="@ShowDeleteModalAsync">
+                                Delete
+                            </DropdownItem>
+                        </DropdownMenu>
+                    </Dropdown>
 
-            }
-            else
-            {
-                <Favorite ListId="@ListId" Item="@Model" CanToggle="false"/>
-            }
+                }
+                else
+                {
+                    <Favorite ListId="@ListId" Item="@Model" CanToggle="false" />
+                }
+            </div>
+        </div>
+        <div id="bottom-row">
+            <div class="description">
+                <p>@Model.Description</p>
+            </div>
         </div>
     </div>
 </div>
